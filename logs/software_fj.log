@@ -1,0 +1,124 @@
+2026-11-27 11:54:41,764 - INFO - Cliente registrado: 1001
+2026-11-27 11:54:41,765 - ERROR - Error en prueba 2: Registrar cliente sin nombre
+Traceback (most recent call last):
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 21, in ejecutar_prueba
+    funcion()
+    ~~~~~~~^^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 72, in <lambda>
+    lambda: Cliente(
+            ~~~~~~~^
+        "1002",
+        ^^^^^^^
+    ...<2 lines>...
+        "3001234567"
+        ^^^^^^^^^^^^
+    ),
+    ^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\entidades.py", line 38, in __init__
+    raise ValueError("El nombre es obligatorio")
+ValueError: El nombre es obligatorio
+2026-11-27 11:54:41,769 - ERROR - Error en prueba 3: Registrar correo inválido
+Traceback (most recent call last):
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 21, in ejecutar_prueba
+    funcion()
+    ~~~~~~~^^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 85, in <lambda>
+    lambda: Cliente(
+            ~~~~~~~^
+        "1003",
+        ^^^^^^^
+    ...<2 lines>...
+        "3001234567"
+        ^^^^^^^^^^^^
+    ),
+    ^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\entidades.py", line 41, in __init__
+    raise ValueError("El correo no es válido")
+ValueError: El correo no es válido
+2026-11-27 11:54:41,952 - INFO - Servicio registrado: S001
+2026-11-27 11:54:41,953 - INFO - Servicio registrado: E001
+2026-11-27 11:54:41,953 - INFO - Servicio registrado: A001
+2026-11-27 11:54:41,953 - INFO - Reserva creada: R001
+2026-11-27 11:54:41,954 - ERROR - Error en prueba 8: Crear reserva con cliente inexistente
+Traceback (most recent call last):
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 21, in ejecutar_prueba
+    funcion()
+    ~~~~~~~^^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 152, in <lambda>
+    lambda: sistema.crear_reserva(
+            ~~~~~~~~~~~~~~~~~~~~~^
+        "R002",
+        ^^^^^^^
+    ...<2 lines>...
+        2
+        ^
+    ),
+    ^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\sistema.py", line 124, in crear_reserva
+    raise ClienteInvalidoError(
+        "El cliente no existe"
+    )
+excepciones.ClienteInvalidoError: El cliente no existe
+2026-11-27 11:54:41,956 - INFO - Reserva confirmada: R001
+2026-11-27 11:54:41,957 - ERROR - Error en prueba 10: Cancelar reserva confirmada
+Traceback (most recent call last):
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 21, in ejecutar_prueba
+    funcion()
+    ~~~~~~~^^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 172, in <lambda>
+    lambda: sistema.cancelar_reserva("R001"),
+            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\sistema.py", line 176, in cancelar_reserva
+    reserva.cancelar()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\reservas.py", line 50, in cancelar
+    raise OperacionNoPermitidaError(
+        "Solamente se pueden cancelar reservas pendientes"
+    )
+excepciones.OperacionNoPermitidaError: Solamente se pueden cancelar reservas pendientes
+2026-11-27 11:54:41,965 - ERROR - Error en prueba 11: Crear reserva con duración negativa
+Traceback (most recent call last):
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 21, in ejecutar_prueba
+    funcion()
+    ~~~~~~~^^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 180, in <lambda>
+    lambda: sistema.crear_reserva(
+            ~~~~~~~~~~~~~~~~~~~~~^
+        "R003",
+        ^^^^^^^
+    ...<2 lines>...
+        -2
+        ^^
+    ),
+    ^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\sistema.py", line 133, in crear_reserva
+    reserva = Reserva(
+        codigo,
+    ...<2 lines>...
+        duracion
+    )
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\reservas.py", line 28, in __init__
+    raise ReservaInvalidaError(
+        "La duración debe ser mayor que cero"
+    )
+excepciones.ReservaInvalidaError: La duración debe ser mayor que cero
+2026-11-27 11:54:41,967 - ERROR - Error en prueba 12: Registrar servicio duplicado
+Traceback (most recent call last):
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 21, in ejecutar_prueba
+    funcion()
+    ~~~~~~~^^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\pruebas.py", line 193, in <lambda>
+    lambda: sistema.registrar_servicio(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        Sala(
+        ^^^^^
+    ...<4 lines>...
+        )
+        ^
+    ),
+    ^
+  File "C:\Users\Windows 11\OneDrive\SISTEMA_SOFTWARE_FJ\sistema.py", line 66, in registrar_servicio
+    raise ServicioNoDisponibleError(
+        "El código del servicio ya existe"
+    )
+excepciones.ServicioNoDisponibleError: El código del servicio ya existe
